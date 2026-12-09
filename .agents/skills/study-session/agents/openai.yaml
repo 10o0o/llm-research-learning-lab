@@ -1,4 +1,0 @@
-interface:
-  display_name: "학습 자료와 진도 이어가기"
-  short_description: "선택한 강의의 현재 위치를 확인하고 외부 실습과 다음 행동을 연결"
-  default_prompt: "$study-session으로 STATE의 강의 위치와 실습 저장소를 확인하고 다음 행동을 안내해 주세요. 확인된 진행과 미완료를 저장해 주세요."

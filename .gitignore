@@ -1,17 +1,30 @@
-# Local private material and credentials
-/private/
-/materials/private/
-/practice/private/
+# Local private material, runtime state, and credentials (root-anchored)
+/private
+/materials/private
+/practice/private
+/runtime
+.venv
 .env
 .env.*
 !.env.example
 
-# Local scratch and caches
+# Model weights and checkpoints (never commit to public repo)
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.gguf
+*.ckpt
+*.onnx
+
+# Python and tool caches
 /tmp/
-.venv/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 .DS_Store
 
