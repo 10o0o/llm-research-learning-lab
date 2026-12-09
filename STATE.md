@@ -5,18 +5,67 @@
 | 항목 | 현재 확인된 상태 |
 |---|---|
 | 목표 | 단기 AX / AI 애플리케이션 → 장기 LLM Research Engineer |
-| 운영 경로 | 2026-10-30 [첫 12주 경로](ROADMAP.md#첫-집중-구간-12주)를 채택했다. 주 30시간 이상을 기준으로 현재 Monitoring 실습 → 자기 데이터 RAG → 필요한 모델 기반 → 단일 추론 실험으로 연결한다. 실제 주차·시작일은 아직 기록하지 않았으며, 첫 프로젝트의 제품·데이터·실습 공간과 후속 모델·장비는 미정이다. 문서 반영은 수강·프로젝트 착수·완료가 아니다. |
-| 활성 자료 | **LLM Zoomcamp 2026** — [Module 5: Monitoring](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/05-monitoring). 사용자가 선택한 과정의 공식 순서를 이어가며 main의 단원 원문을 확인한다. |
-| 실제 강의 위치 | Module 5 / 3강 완료를 학습자가 보고했다. app.py의 질문 입력·Ask 버튼·spinner·RAG 응답 출력과 Makefile chat target·Streamlit 의존성을 확인했다. 실제 브라우저 응답은 이번에 직접 확인하지 않았으며 수행 완료는 학습자 보고로 기록한다. 공식 [4. Capturing Metrics](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/05-monitoring/04-metrics.md)를 재개한다. 2026-10-28 metrics.py의 LLMCallRecord dataclass 작성을 직접 확인했다. RAGWithMetrics·앱 지표 연결과 4강 실행·완료는 아직 미확인이다. |
-| 외부 실습 저장소 | Module 1·4 실습의 실제 경로가 `/home/jake/workspace/learning/llm-zoomcamp-studies/llm-zoomcamp-2026`으로 이동한 것을 확인했다. 기존 원격 연결 기록은 [10o0o/llm-zoomcamp-2026](https://github.com/10o0o/llm-zoomcamp-2026)이며 이번에 push하지 않았다. 현재 별도 AGENTS·CLAUDE는 없다. 기존 Module 3는 `/home/jake/workspace/learning/llm-zoomcamp-studies/03-orchestration`이며 Git·원격 미연결이다. 공식 checkout `/home/jake/workspace/learning/llm-zoomcamp`는 출처다. Module 2 ONNX: `/home/jake/workspace/learning/llm-zoomcamp-studies/llm-zoomcamp-onnx`, 기존 벡터 검색: `/home/jake/workspace/learning/llm-zoomcamp-code`다. |
-| 실습 파일·폴더 | metrics.py에 LLMCallRecord dataclass가 있고 RAGWithMetrics는 아직 없다. assistant.py는 RAGBase를 반환하며 app.py는 답변까지만 표시한다. 기존 Makefile run·chat, Streamlit 의존성과 helper·평가 산출물·Git 변경을 보존했다. |
-| 다음 행동 | 같은 외부 실습 레포에서 공식 4강의 Instrumented RAG부터 이어가며 metrics.py의 기존 LLMCallRecord를 사용해 RAGWithMetrics로 LLM 호출 시간·토큰·비용을 기록하고 assistant.py가 새 클래스를 반환하도록 연결한다. app.py에서 last_call 지표를 표시한 뒤 make chat으로 질문 한 건과 지표를 확인한다. 비용은 현재 Luna에 맞는 기존 evaluation_utils.calc_price의 total_cost를 재사용하도록 안내한다. 4강의 gpt-5.4-mini 전용 분기를 그대로 쓰면 Luna 비용이 0이 되는 점을 짚는다. |
+| 운영 경로 | 2026-10-30 [첫 12주 경로](ROADMAP.md#첫-집중-구간-12주) 중 Monitoring의 남은 실습을 보류하고 FastAPI 공식 문서 RAG 프로젝트로 전환했다. 이후 필요한 모델 기반 → 단일 추론 실험으로 연결한다. 주 30시간 이상 기준이며 실제 주차·시작일은 아직 기록하지 않았다. 후속 모델·장비는 미정이다. 제품 선택·폴더 준비는 프로젝트 구현 완료가 아니다. |
+| 활성 자료 | **LLM Zoomcamp 공식 프로젝트** — [Module 4 / 12. Generating RAG Answers](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/04-evaluation/12-rag-answers.md)의 첫 질문 기록을 확인했고, 남은 평가 질문의 답변을 모으는 구간으로 이어간다. 13강 LLM judge·Agent 평가·프로젝트 전체 완료로 기록하지 않는다. |
+| 실제 학습 위치 | 2026-10-30 학습자가 오타 수정·첫 질문 실행 완료를 보고했다. AI가 최신 evaluate_rag.py와 outputs/rag-answers.json을 읽어 입력 키 수정과 4개 필드의 단일 답변 저장을 확인했다. 답변의 Swagger UI /docs·ReDoc /redoc 및 첫걸음 출처 URL이 저장 근거와 일치한다. 수정·실행은 학습자 보고와 저장본 근거로 확인했으며 AI는 재실행하지 않았다. |
+| 선택한 범위 | FastAPI 개발 질문에 공식 근거와 URL을 제시하는 RAG를 만든다. 학습자 선택에 따라 현재 데이터는 한국어 Tutorial 기본 문서 5개이며 질문도 한국어로 시도한다. 문서 수집 → 검색 → 답변 → 검색·답변 평가 순으로 직접 구현·실행하고 AI는 안내·막힘 해결·리뷰를 맡는다. 최종 데이터 규모·평가 기준은 이후 실제 결과에 맞춰 구체화한다. |
+| 확인된 제한 | 첫 질문 1개의 저장 답변을 AI가 수동 대조했을 뿐 전체 답변 품질·독립 숙달은 확인하지 않았다. 실제 호출 횟수·사용량·실행 당시 검색 순위는 이 JSON에 없다. 대조 문서는 기대 출처이며 실제 검색 이력으로 취급하지 않는다. 기존 작은 개발셋·수집·검색 평가 한계는 아래 이력에 보존한다. |
+| 외부 실습 위치 | AI가 `/home/jake/workspace/learning/fastapi-docs-assistant`를 새로 만들었다. 로컬 폴더이며 Git 초기화·원격 생성·push는 하지 않았다. 이 공간에 학습자 구현·AI 도움·공식 정책을 구분하는 AGENTS를 두었다. 참고할 기존 Module 1·4 실습은 `/home/jake/workspace/learning/llm-zoomcamp-studies/llm-zoomcamp-2026`과 [10o0o/llm-zoomcamp-2026](https://github.com/10o0o/llm-zoomcamp-2026)이다. 기존 Module 3는 `/home/jake/workspace/learning/llm-zoomcamp-studies/03-orchestration`이며 Git·원격 미연결이다. 공식 checkout `/home/jake/workspace/learning/llm-zoomcamp`는 출처다. Module 2 ONNX: `/home/jake/workspace/learning/llm-zoomcamp-studies/llm-zoomcamp-onnx`, 기존 벡터 검색: `/home/jake/workspace/learning/llm-zoomcamp-code`다. |
+| 실습 파일·폴더 | 외부 evaluate_rag.py의 exprected_urls 오타가 수정됐다. outputs/rag-answers.json은 현재 단일 딕셔너리이며 question·expected_urls·answer_llm·reference_documents를 포함한다. 질문·기대 URL은 평가셋 첫 항목과 같고, 대조 문서 2개의 url·title·text는 저장 corpus와 정확히 일치한다. 코드·데이터·출력은 AI가 수정하지 않았다. |
+| 다음 행동 | 학습자가 기존 첫 질문의 저장 기록을 리스트 첫 항목으로 재사용하고 questions[1:]의 나머지 9개를 순차 처리한다. 현재 답변 생성·대조 문서 연결·result 구성을 재사용해 결과 10개의 리스트를 outputs/rag-answers.json에 저장한다. 정상 완료 시 새 질문 9건의 모델 호출을 수반하며 AI가 대신 실행하지 않는다. 전체 저장 결과 검토 뒤 13강 judge를 안내한다. |
 
 [외부 실습 안내](docs/external-practice.md)에 따라 실제 실습 위치를 연결했다.
 Module 1은 사용자가 만든 `llm-zoomcamp-2026`에서 수행했고, Module 2는 별도 `llm-zoomcamp-code`로 연결했다.
 외부 공간에 AGENTS·CLAUDE 파일은 없으며, 이 허브의 지침이 새 외부 세션에 자동 적용된다고 가정하지 않는다.
 키 값은 STATE나 공개 저장소에 저장하지 않는다.
 URL·시청 위치·구현 결과를 추정해서 채우지 않는다. 자료 안내와 저장소 준비는 수강 완료가 아니다.
+
+## 토크나이저 실습 재개 위치
+
+- 자료와 범위는 [minbpe Step 1](https://github.com/karpathy/minbpe/blob/1acefe89412b20245db5a22d2a02001e547dc602/exercise.md#step-1)의 바이트 단위 BPE다. 실습은 [tokenizer-learning-lab](https://github.com/10o0o/tokenizer-learning-lab)의 WSL 작업 트리 `~/workspace/learning/tokenizer-learning-lab/basic_tokenizer.py`에서 진행한다.
+- 2026-11-16 학습자가 단계별 힌트와 코드 검토를 받아 `train`, `merge_pair`, `encode`, `decode`를 직접 작성했다. AI는 로컬 저장본에서 병합 규칙 학습과 적용 구조를 읽었다. 학습자가 공유한 실행 출력에서 UTF-8 왕복, 새 입력의 병합, 연속 두 번의 병합 테스트 3개가 통과했다.
+- 학습자는 제한된 사전 크기에서 빈도가 높은 쌍을 추가하는 이유와, 먼저 적용한 병합이 다음 병합의 후보를 만든다는 점을 자기 말로 설명했다. AI는 `encode`의 우선순위가 겹치는 후보에서 학습된 토큰 분할 규칙을 재현한다는 점을 보충했다.
+- 2026-11-16 학습자는 `encode`를 최소 힙과 앞뒤 위치 배열을 사용하는 방식으로 직접 바꿨다. AI가 저장본에서 오래된 후보 확인과 병합 직후 이웃 후보 갱신을 읽었다. 학습자는 기존 테스트와 오른쪽 새 후보·겹치는 후보 확인을 완료했다고 보고했다. 최적화 버전의 실행 로그와 비교 시간은 아직 확인하지 않았다.
+- 이번 실습 범위는 minbpe Step 1의 구현·테스트와 힙 기반 `encode` 적용까지 완료로 정리했다. 사용자는 실행 시간 비교를 생략하기로 했다.
+- 2026-11-16 [LLMs from Scratch 2장](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch02/01_main-chapter-code/ch02.ipynb)에 연결해 학습자가 입력·다음 토큰 정답의 윈도우, 배치, 토큰 임베딩과 위치 임베딩 합을 실습했다. AI는 실습 레포의 `test.py`에서 이 흐름과 shape 확인 코드를 읽었다. 완료는 학습자 보고이며 실행 출력은 공유되지 않았다.
+- 2026-11-17 [LLMs from Scratch 3장 3.3.1](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch03/01_main-chapter-code/ch03.ipynb)에서 `test.py`에 두 번째 토큰의 내적 점수, softmax 가중치, 첫 두 토큰의 가중합을 작성한 저장본을 확인했다. 문맥 벡터 전체의 계산과 실행 결과는 아직 확인하지 않았다.
+- 2026-11-17 학습자가 3.3.2의 전체 토큰 self-attention 작성 완료를 보고했다. `attention.py` 저장본에서 `[4, 3]` 입력의 전체 내적, 행별 softmax, 문맥 벡터 행렬 계산을 확인했다. 실습 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 3.4.1의 Q·K·V self-attention 작성 완료를 보고했다. `attention.py` 저장본에서 Q·K·V 변환, 스케일된 내적, 행별 softmax, `V`의 가중합과 shape 출력 코드를 확인했다. 실습 실행 출력은 공유되지 않았다.
+- AI는 Q·K·V의 역할과 점수 행렬의 행·열을 토큰 두 개의 예로 설명했다. 학습자는 다음 단계로 이동을 요청했다.
+- 2026-11-17 학습자가 3.4.2의 모듈 작성과 코드 흐름에 대한 질문을 보고했다. `attention.py` 저장본에 `SelfAttention` 클래스와 `forward`가 있다. `softmax`는 지역 `scores` 대신 상단의 `score`를 읽고, `forward`에는 반환문이 없으며 행렬 세 개는 일반 텐서다.
+- 이어서 저장본에서 `forward`가 지역 `scores`를 사용하도록 고친 것을 확인했다. 반환문과 파라미터 등록은 작성 중이며, 학습자는 causal attention으로 이동을 요청했다.
+- 2026-11-17 학습자가 [3.5.1의 causal mask](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch03/01_main-chapter-code/ch03.ipynb) 작성 완료를 보고했다. `attention.py` 상단의 마스크가 대각선 위를 `-inf`로 채우고 `softmax`가 마스크 적용 결과를 사용하는 것을 저장본에서 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자는 `attention.py`의 `SelfAttention`에 dropout과 causal mask를 연결했다고 보고했다. 저장본에서 `__init__`의 dropout 등록, `forward`의 마스크 생성과 dropout 적용 가중치로 계산한 문맥 벡터를 확인했다. `masked_fill`의 입력은 상단 `score`를 참조하고 `forward` 반환문이 빠져 있다.
+- 이어서 학습자가 수정 완료를 보고했다. 저장본에서 `forward`가 지역 `scores`에 마스크를 적용하고 dropout 이후 문맥 벡터를 반환하는 것을 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 [3.5.3의 배치 입력](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch03/01_main-chapter-code/ch03.ipynb) 적용 완료를 보고했다. `attention.py` 저장본에서 `K.transpose(-2, -1)`, `[2, 4, 3]` 배치 생성, 모듈 호출과 shape 출력을 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 3.6.1의 head 두 개를 연결했다고 보고하고 코드 설명을 요청했다. `attention.py` 저장본에서 `SelfAttention(3, 2)` 두 인스턴스에 같은 배치를 넣고 마지막 축으로 출력을 연결하는 구조를 확인했다. 실행 출력은 공유되지 않았다.
+- AI는 두 `SelfAttention` 객체가 행렬을 따로 갖는다는 점과 `combined[0, 1]`이 같은 입력 위치의 두 head 결과를 붙인 벡터라는 점을 설명했다. 학습자는 다음 단계로 이동을 요청했다.
+- 2026-11-17 [3.6.2의 head 분할](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch03/01_main-chapter-code/ch03.ipynb) 실습에서 `attention.py`에 `W_q_all`, `Q_all`, `Q_heads` 및 첫 head 비교 출력이 작성된 것을 확인했다. 실행 출력은 공유되지 않았다. AI는 head 축의 전치와 Q의 출처를 설명했고 학습자는 다음 계산으로 진행을 요청했다.
+- 2026-11-17 학습자가 진행 완료를 보고했다. `attention.py` 저장본에서 K의 투영과 head 분할, Q·K의 head별 점수 계산을 확인했다. V 작업과 실행 결과는 아직 저장본에서 확인되지 않았다.
+- 2026-11-17 학습자가 이어서 작성 완료를 보고했다. 저장본에서 V의 head 분할, 마스크·스케일링·softmax, 토큰별 `[2, 4, 4]` 재결합 코드를 확인했다. 수치 비교 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 수치 비교 단계 완료를 보고했다. 저장본에서 평가 모드로 전환한 뒤 두 head의 결과를 새로 연결해 `combined_batched`와 비교하는 코드를 확인했다. `allclose`의 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 [LLMs from Scratch 4장 4.1](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb)의 입출력 실습 작성 완료를 보고했다. `gpt_model.py` 저장본에서 `[2, 4]` 바이트 ID 입력, 토큰·위치 임베딩 합, 어휘 256의 출력층과 logits shape 출력 코드를 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 `DummyGPTModel` 작성 완료를 보고했다. `gpt_model.py` 저장본에서 임베딩, dropout, Transformer·LayerNorm 자리 표시, 출력층, 모델 호출과 shape 출력까지 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 [LLMs from Scratch 4장 4.2](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb)의 정규화 계산 작성 완료를 보고했다. `gpt_model.py` 저장본에서 예제 두 행의 마지막 축 평균과 분산, `1e-5`를 더한 분모, 정규화 벡터 출력 코드를 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 `LayerNorm` 완료를 보고했다. `gpt_model.py`에서 마지막 축 정규화, `scale`·`shift` 적용, `DummyGPTModel.final_norm` 연결, 예제 수치 비교와 모델 shape 출력 코드를 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 [LLMs from Scratch 4장 4.3](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb) `FeedForward` 작성 완료를 보고했다. `gpt_model.py`에서 `4 → 16 → 4`와 tanh 근사 GELU 연결, 임베딩 배치 shape 출력 코드를 확인했다. 실행 출력은 공유되지 않았다.
+- 2026-11-17 학습자가 4.4 실습 작성 완료를 보고했다. `gpt_model.py`에서 `ff_output = ff(x)`까지 확인했으며 잔차 덧셈과 실행 출력은 확인되지 않았다.
+- 2026-11-17 학습자가 [LLMs from Scratch 4장 4.5](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb) 진행 완료를 보고했다. `gpt_model.py`의 `TransformerBlock`에서 LayerNorm·FeedForward·잔차 덧셈과 dropout 모듈의 생성을 확인했다. FeedForward 결과에 dropout을 호출하는 부분과 실행 출력은 확인되지 않았다.
+- 2026-11-17 `MultiHeadAttention` 저장본에서 Q·K·V 투영과 head 분할을 확인했다. `forward` 끝에서는 새 `MultiHeadAttention`을 만들어 자기 계산을 재귀 호출하고 있다. FeedForward 쪽 dropout 호출과 attention 실행 결과는 확인되지 않았다.
+- 2026-11-23 라시카 전용 로컬 Git 레포 `/home/jake/workspace/learning/raschka-llm-study`를 만들었다. 기존 학습자 코드의 내용은 그대로 두고 `ch02/text_data.py`, `ch03/attention.py`, `ch04/gpt_model.py`에 복사했다. 이는 실습 위치 연결이며 새 분량의 수강이나 구현 완료를 뜻하지 않는다.
+- [라시카 4장 4.5](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb)의 현재 저장본에서는 이전에 기록한 재귀 호출이 보이지 않는다. `MultiHeadAttention.forward`는 점수와 softmax 가중치를 계산하는 코드까지 있으며, 마스크는 정수형이고 결과 반환은 아직 없다. 해당 학습 코드는 재실행하지 않았다.
+- 전용 레포의 초기 커밋 `8dd12c4` (`init`)을 [공개 GitHub 레포](https://github.com/10o0o/raschka-llm-study)의 `main`에 올렸고 원격 HEAD가 로컬과 일치하는 것을 확인했다. 이는 저장소 준비 기록이다.
+- 학습자 요청에 따라 기존 코드를 재작성하지 않고 2~4장을 빠르게 복기한 뒤 4.5에서 이어간다. AI 설명으로 2장의 다음 토큰 입력·정답 쌍과 토큰·위치 임베딩을 짚었고, 학습자가 다음을 요청했다. 3장의 `ch03/attention.py`를 읽어 Q·K·V, 마스크, head 분할·결합의 shape를 설명한다. 실행과 독립 숙달은 미확인이다.
+- 학습자가 3장 Q·K·V와 causal mask에 대해 질문했고, AI가 작은 수치 예시로 비교 기준과 가져올 값의 차이를 설명했다. 학습자가 다음을 요청해 기존 코드로 4.1~4.4를 복기하고 [4.5 TransformerBlock](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb#45-connecting-attention-and-linear-layers-in-a-transformer-block)의 두 잔차 연결로 넘어간다. 학습자 실행이나 숙달을 확인한 것은 아니다.
+- 학습자가 4.5의 헤드별 가중합 확인 단계를 완료했다고 보고했다. 저장된 `ch04/gpt_model.py`의 `MultiHeadAttention.forward`에 `(weights @ V).shape` 출력이 추가됐다. 그때 마스크 생성은 `torch.long`이고 `masked_fill` 호출에 지원되지 않는 `dtype` 인자가 있었으며, 실행부에는 어텐션 모듈 호출이 없었다. 실행 출력은 보지 않았고 AI가 학습 코드를 실행하지 않았다.
+- 학습자가 마스크 수정과 호출 확인을 완료했다고 보고했다. 저장본에서 `torch.bool` 마스크, 두 인자의 `masked_fill`, `MultiHeadAttention()(x)` 호출과 헤드별 가중합 shape 출력 줄을 확인했다. 실행 출력은 공유되지 않았다.
+- 학습자가 3장 방식을 참고해 따라 적었지만 헤드 결합이 아직 이해되지 않는다고 보고했다. 저장된 `ch04/gpt_model.py`에서 `weights @ V`, 토큰·헤드 축 교환, `reshape(2, 4, 4)`와 반환을 확인했다. 이 reshape는 현재 예제 크기를 사용한다. 반환 shape의 실행 출력은 공유되지 않았고 AI가 학습 코드를 실행하지 않았다.
+- AI가 작은 수치 예시로 헤드 결합을 설명했으며, 이어 임베딩·FeedForward·잔차 연결과 어텐션·헤드·레이어에 대한 개념 질문이 나왔다. 학습자는 개념 이해가 선행되지 않아 구현을 이어갈수록 어려워진다고 보고했다. 4.5 구현의 새 진도나 이해 완료를 기록하지 않는다.
+- 4.5 구현을 보류하고 라시카 2~3장의 개념을 작은 예로 복기했다. AI가 같은 위치의 토큰이 임베딩 직후에는 같은 벡터라는 점, 앞 토큰과의 가중합, 내적과 softmax, Q·K의 비교와 V의 역할을 순서대로 설명했다. 학습자가 단계마다 다음 설명을 요청했다. 실행이나 독립 숙달을 확인한 것은 아니다.
+- 2026-11-23 학습자가 Q 한 줄과 문장 전체 Q의 shape 차이를 짚은 뒤 Q·K·V 전체 설명과 실습 재개를 요청했다. AI는 토큰별 Q, 헤드 분할, 후보 K와의 점수, V의 가중합을 예시로 연결했다. 독립 숙달이나 실행 결과를 확인한 것은 아니다.
+- 2026-11-23 학습자가 라시카 4.5 실습 완료를 보고했다. `raschka-llm-study/ch04/gpt_model.py`에서 어텐션과 FeedForward의 정규화·드롭아웃·잔차 덧셈, `TransformerBlock` 출력 shape 확인 줄을 읽었다. 학습 코드의 실행 출력은 공유되지 않았다. 별도 PyTorch 예제로 어텐션 잔차의 `x += ...` 같은 제자리 덧셈이 정규화의 역전파를 깨뜨리는 것을 확인했다.
+- 2026-11-23 학습자가 [라시카 4.6](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb#46-coding-the-gpt-model)의 모델 연결을 작성했다고 보고했다. `raschka-llm-study/ch04/gpt_model.py`에서 어텐션 잔차의 `x = x + att_output`, `Identity`를 대체한 두 개의 `TransformerBlock`과 `nn.Sequential`, 블록과 logits shape를 출력하는 줄을 확인했다. 학습자는 제자리 덧셈과 `Identity` 대체의 이유를 질문했다. 실행 출력은 공유되지 않았다.
+- 2026-11-23 학습자가 다음을 요청해 [라시카 4.7 텍스트 생성](https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/01_main-chapter-code/ch04.ipynb#47-generating-text)으로 이동했다. 다음 행동은 `raschka-llm-study/ch04/gpt_model.py`에서 기존 `(2, 4)` 입력을 사용해 마지막 자리의 logits로 다음 토큰을 고르고, 문장마다 3개를 이어 붙이는 생성 반복을 작성하는 것이다. 현재 모델에 매번 최근 네 토큰을 넣고 전체 생성 결과 shape `(2, 7)`을 확인한다. 4.6과 4.7 실행 출력은 아직 공유되지 않았다.
 
 ## 확인된 수행과 남은 문제
 
@@ -1014,6 +1063,456 @@ LLMCallRecord의 필드·timestamp 기본값을 직접 확인했다. RAGWithMetr
 assistant.py는 RAGBase, app.py는 답변 표시까지이므로 공식 Instrumented RAG부터
 이어간다. 기존 calc_price는 비용 딕셔너리를 반환하므로 total_cost를 사용하도록 안내한다.
 학습자 코드 수정·재실행·API 호출 없이 시작 위치만 갱신하며 4강 완료로 기록하지 않는다.
+
+2026-10-30 새 학습 경로 적용 후 Module 5 / 4강을 재개하고, 학습자가 작성 완료를 보고했다.
+저장된 metrics.py에서 기존 LLMCallRecord와 RAGBase import, RAGWithMetrices의 부모 초기화·
+last_call=None을 확인했다. assistant.py는 같은 이름을 import·반환한다. llm·_call_llm·
+_log_response는 아직 없고 app.py도 답변 표시까지만 있다. 따라서 부모 llm이 그대로 호출되어
+last_call이 채워지지 않는 현재 구조를 설명하고 공식 Instrumented RAG의 나머지 부분으로 연결한다.
+클래스명의 Metrices 표기는 두 파일에 일치하므로 현재 import 불일치는 아니며, 강의의 Metrics로
+통일할 때 참조도 함께 바꾸도록 안내한다. 비용은 기존 calc_price의 total_cost를 재사용한다.
+학습자 코드 수정·재실행·API 호출은 하지 않았다. 실행 결과·첫 해석·4강 전체 완료는 확인하지 않았고,
+이번 리뷰에서 직접 확인한 작성 범위만 STATE에 로컬 저장한다.
+
+같은 날 학습자가 추가 작성 완료를 보고했다. metrics.py의 세 메서드, calc_price의 total_cost,
+LLMCallRecord 구성·last_call 저장과 app.py의 지표 표시를 직접 확인했다. 호출 경로의
+self.llm_client.response.create와 usage.input_otkens를 발견했다. 외부 가상환경의 SDK 파일을
+읽어 responses 속성과 input_tokens 필드 정의를 확인하고 두 오타 수정을 안내한다.
+정적 코드 확인이며 학습자 파일 수정·재실행·API 호출은 하지 않았다. 수정 후 실제 응답·지표 출력과
+4강 실행 완료는 아직 미확인으로 남기고 다음 행동을 오타 수정 후 앱 확인으로 갱신한다.
+
+같은 날 학습자가 두 오타 수정과 앱의 답변·지표 정상 출력을 보고하고 다음 강의를 요청했다.
+최신 metrics.py의 responses.create·input_tokens 수정과 기존 측정·비용·last_call 저장,
+assistant.py 연결·app.py 지표 표시를 직접 확인했다. 브라우저 실행 결과는 학습자 보고로 구분해
+4강 수행을 마친 것으로 기록하며, 별도의 독립 숙달·첫 해석을 새로 추정하지 않는다.
+
+공식 05-database.md를 읽고 PostgreSQL·Docker 네트워크/볼륨, psycopg, db_init.py·db_save.py,
+CLI·앱의 저장 연결 순서로 안내한다. 두 DB 파일과 psycopg 의존성은 아직 없다.
+읽기 전용 Docker 상태 확인은 현재 WSL에서 docker 명령을 사용할 수 없어 실패했다.
+컨테이너·포트·네트워크·볼륨의 기존 상태는 미확인이며 Docker Desktop 실행·WSL 연동 확인부터
+이어간다. 공식 Docker WSL 안내를 확인했다. 설치·컨테이너 실행·데이터 삭제·학습자 코드 수정·
+재실행·API 호출은 하지 않았다. 5강 구현·저장·완료는 아직 미확인이고 STATE만 로컬 저장했다.
+
+같은 날 학습자가 Docker Desktop·WSL 연동 뒤 docker ps가 정상이라고 보고하고, PostgreSQL
+실습 중 import에 psycopg2가 보이는 문제를 질문했다. 현재 Makefile의 network·postgres target과
+db_init.py의 import psycopg·DB_TIMEZONE·미완성 get_db_connection을 직접 확인했다.
+프로젝트 Python의 importlib.util.find_spec로 psycopg·psycopg2가 둘 다 없는 것을 확인했고,
+pyproject.toml에도 의존성이 없다. psycopg2가 보이는 에디터 환경·자동완성의 원인은 직접 확인하지
+못했으므로 다른 인터프리터 가능성으로만 설명한다. 공식 Psycopg 설치·사용 문서로 Psycopg 3의
+psycopg[binary] 설치와 import psycopg를 확인하고 강의와 같은 경로로 안내한다.
+
+읽기 전용 Docker 확인에서 course-assistant-pg가 실행 중이고 5432를 게시하며 monitoring
+네트워크가 있는 것을 확인했다. PostgreSQL 연결·테이블·볼륨 내용은 조회하지 않았다.
+DB를 다시 생성하거나 설치·파일 수정·학습자 코드 재실행을 하지 않았다. 다음은 학습자가
+driver를 추가·확인한 뒤 공식 get_db_connection·init_db를 이어 작성하는 범위다.
+이 진도는 로컬 저장이며 5강 완료·외부 실습 커밋·push로 확대하지 않는다.
+
+같은 날 학습자가 Psycopg 설치·3.x 버전 출력과 get_db_connection 작성을 보고하고 테이블 생성을
+요청했다. 설치 메타데이터에서 Psycopg 3.3.6과 프로젝트 의존성·lock 반영을 확인했다.
+db_init.py를 실행 없이 파싱·검토해 os.getenv 기반 연결 함수가 psycopg.connect 결과를 반환하며,
+init_db(drop=False)의 테이블 생성·commit·finally close와 main 실행부도 이미 있는 것을 확인했다.
+비밀번호 값은 출력·수집하지 않았다.
+
+읽기 전용 SQL·psql 메타데이터 조회로 public.conversations 존재와 공식 13개 열·NOT NULL·
+id 기본키 및 시퀀스·시간대 포함 timestamp 구조를 직접 확인했다. 테이블의 생성자·실행 과정은
+추정하지 않고 현재 DB 상태만 근거로 삼는다. 테이블 재생성·삭제·학습자 스크립트 실행·수정은
+하지 않았다. 현재 CREATE TABLE 코드는 같은 테이블에 다시 실행하면 충돌하므로 초기화를
+반복하지 않고 같은 5강 Saving conversations로 연결한다. db_save.py·실제 대화 저장·5강 전체
+완료는 미확인이다. 이 확인 범위와 다음 행동을 STATE에 로컬 저장했다.
+
+같은 날 학습자가 저장 함수 작성 완료를 보고했다. 현재 db_save.py는 없지만 db_init.py 안에
+save_conversation(record, question, course)이 있고, 공식 INSERT의 열·placeholder·값 12개와
+반환 id·commit·finally close가 일치한다. assistant.py는 실제 위치인 db_init에서 import해
+CLI 응답 후 저장한다. 함수가 __main__의 초기화 실행부 앞에 있어 import만으로 테이블을
+재생성하는 구조는 아니다. 이 파일 배치를 오류로 보거나 db_save.py 생성을 다시 강제하지 않는다.
+
+app.py의 저장 호출·session_state.conversation_id 기록도 확인했으나 save_conversation import가
+빠져 있다. 실제 함수 위치에서 import를 추가하도록 안내하고 앱 질문 한 건과 최근 행 조회로
+저장을 확인하는 다음 행동을 남긴다. 파이썬 구문 파싱과 정적 리뷰만 수행했으며 학습자 파일 수정·
+실행·DB 삽입·API 호출은 하지 않았다. 실제 저장 성공·5강 전체 완료는 미확인이고 STATE만 로컬 저장했다.
+
+같은 날 학습자가 app.py의 import 추가와 앱 질문의 DB 저장 성공을 보고하고 다음 강의를
+요청했다. 실제 app.py의 db_init.save_conversation import, 저장 호출·session_state 기록과
+기존 CLI·저장 함수를 확인했다. 읽기 전용 DB 조회에서 id=1인 질문 한 건과 입력·출력·전체 토큰,
+응답 시간·비용이 저장된 것을 직접 확인했다. 브라우저에서의 실행은 학습자 보고로 구분하며
+5강 수행을 마친 것으로 기록한다. AI의 오타·import 안내 도움 이력은 유지하고 독립 숙달로
+확대하지 않는다. 학습자 코드·앱·API를 재실행하거나 DB에 새 데이터를 추가하지 않았다.
+
+공식 06-querying.md를 확인했다. 같은 DB에서 최근 기록을 읽고 SELECT 결과 tuple을 기존
+LLMCallRecord로 변환하는 row_to_record, 최신 시각순 조회·limit·연결 종료를 포함하는
+get_conversations와 직접 실행 출력 순서다. db_query.py는 아직 없으며 기존 db_init의 연결
+함수·metrics의 dataclass를 재사용하도록 안내한다. 별도 notebook·대시보드 작업을 추가하지
+않고, 6강 작성·실행·완료는 미확인으로 남긴다. STATE만 로컬 저장했다.
+
+같은 날 학습자가 6강 완료를 보고했다. db_query.py를 실행 없이 구문 파싱·정적 검토해
+row_to_record와 공식 SELECT의 열/인덱스 대응, get_conversations의 (limit,) 바인딩·fetchall·
+finally close·dataclass 변환, main 출력 부분을 확인했다. 저장된 실행 출력은 찾지 못했고
+학습자 스크립트를 재실행하지 않았다. 완료는 학습자 보고로 구분하며 출력 부재를 이유로
+반복 실행이나 독립 숙달 시험을 요구하지 않는다.
+
+공식 07-streamlit-dashboard.md를 확인했다. db_query.py에 Stats와 get_stats를 추가하고
+dashboard.py에서 전체 건수·평균 응답 시간·총 비용·평균 토큰, 최근 기록의 차트와 대화를
+표시하는 순서다. 현재 db_query.py에는 dataclass import가 없으므로 Stats 추가 때 함께 작성하도록
+짚는다. pandas·Streamlit은 기존 의존성에 있고 dashboard.py는 아직 없다. 8502 실행을 안내하며
+7강 작성·실행·완료는 미확인이다. 학습자 파일 수정·재실행·API 호출 없이 STATE만 로컬 저장했다.
+
+같은 날 학습자가 7강 완료를 보고했다. db_query.py의 dataclass import·Stats와
+COUNT/AVG/SUM 집계·필드 대응·연결 종료, dashboard.py의 네 지표·최근 100건 차트·최근 20건
+대화 표시를 구문 파싱·정적 리뷰로 확인했다. 실제 브라우저 화면은 직접 읽거나 재실행하지
+않았으며 완료는 학습자 보고로 구분한다. 새로운 준비도 시험·추가 질문 생성을 요구하지 않는다.
+
+공식 08-user-feedback.md를 확인했다. 기존 conversation_id에 user 출처의 +1/-1 피드백을
+연결하는 테이블·save_feedback·앱 버튼 범위다. Streamlit 클릭 시 재실행되므로 평가 버튼은
+Ask 조건문 밖에 두고 기존 session_state.conversation_id로 대상을 유지하도록 안내한다.
+db_init.py에 init_feedback가 없고 db_feedback.py도 없다. 읽기 전용 메타데이터 조회로
+conversations는 존재하고 feedback는 아직 없는 것을 확인했다.
+
+원문은 전체 초기화 재실행과 무조건 DROP feedback을 포함한다. 현재 conversations를 보존하고
+이미 있는 init_db()의 CREATE 충돌을 피하도록 init_feedback만 초기 1회 단독 호출하는 범위를
+안내한다. 피드백 생성 후 이 초기화를 반복하지 않는다. AI는 파일·DB 수정·학습자 코드 실행·
+API 호출 없이 확인된 진도와 다음 행동만 로컬 저장했다. 8강 구현·실행·완료는 미확인이다.
+
+같은 날 학습자가 피드백 테이블 생성 단계 완료를 보고했다. db_init.py의 init_feedback에
+원문 DROP/CREATE·commit·finally close와 main의 두 초기화 호출이 있는 것을 정적 검토했다.
+읽기 전용 DB 메타데이터에서 feedback의 7개 열·기본키·conversation_id 외래키를 확인했고,
+conversations 개수도 한 건으로 기존 기록이 남아 있음을 확인했다. 초기화 스크립트는 재실행하지
+않았다. feedback 초기화 함수가 기존 피드백을 삭제하므로 이후 반복 실행하지 않도록 안내한다.
+
+db_feedback.py와 앱 평가 버튼은 아직 없다. 같은 8강 Saving feedback의 저장 함수를 먼저
+작성하고 기존 연결·시간대·conversation_id를 재사용하는 범위로 이어간다. AI는 학습자 파일·
+테이블·기록을 수정하거나 추가하지 않았으며, 8강 전체 완료는 미확인으로 두고 진도만 로컬 저장했다.
+
+같은 날 학습자가 저장 함수 작성 완료를 보고했다. db_feedback.py를 실행 없이 구문 파싱·
+정적 검토해 save_feedback의 인자·6개 INSERT 값 대응·시간대·commit·finally close를 확인했다.
+app.py에도 import와 두 평가 버튼·user 출처·1/-1 점수·고유 key가 추가되어 있다.
+다만 28~41행의 session_state 조회와 평가 버튼 전체가 Ask·spinner 블록 안에 있다.
+Streamlit 재실행에서 Ask가 False가 되어 평가 코드가 건너뛰어지는 원인을 설명하고 해당 블록을
+최상위로 이동하도록 안내한다. 내부 상대 들여쓰기는 유지하며 완성 코드나 패치는 대신 제공하지 않는다.
+AI는 파일 수정·초기화·앱 실행·DB 삽입·API 호출을 하지 않았다. 다음은 학습자의 들여쓰기 수정과
+버튼 클릭·실제 저장 확인이며 8강 전체 완료는 미확인으로 두고 STATE에 로컬 저장했다.
+
+같은 날 학습자가 수정 완료와 DB 정지 뒤 make 재시작 시 네트워크 중복 오류를 보고했다.
+Makefile에서 postgres가 network의 docker network create를 매번 거쳐 docker run으로
+새 컨테이너를 생성하는 것을 확인했다. 읽기 전용 Docker 조회에서 course-assistant-pg는
+Exited (0), monitoring 네트워크와 pgdata 볼륨·마운트는 남아 있다. Docker 공식 start와
+network create 문서를 확인해 기존 컨테이너 재시작은 docker start로 안내한다.
+make 사용 시 단순한 postgres-start 항목을 생성용과 구분하는 방법을 설명하되 파일은 수정하지 않는다.
+
+app.py의 평가 블록이 8칸에서 4칸으로 이동한 것은 확인했지만 아직 Ask 조건문 안이다.
+28~41행 전체를 한 단계 더 내어써 최상위 0칸으로 맞추도록 안내한다. 피드백 저장 성공은
+미확인으로 유지한다. AI는 컨테이너 시작·삭제·재생성, 볼륨 변경·초기화, 앱·API 실행이나
+학습자 파일 수정을 하지 않았다. 현재 막힘과 다음 행동만 STATE에 로컬 저장했다.
+
+같은 날 학습자가 완료를 보고했다. 읽기 전용 Docker 조회에서 course-assistant-pg가 다시
+실행 중인 것을 확인했다. feedback와 conversations를 조인한 최근 기록 조회는 0건이다.
+저장된 app.py의 28·30행은 여전히 4칸 들여쓰기로 Ask 안에 있으며 이전 저장본과 같다.
+에디터의 미저장 변경 여부는 확인하지 못했으므로 실제 경로·저장본을 기준으로 설명한다.
+Ask와 같은 최상위 시작 위치를 비교하고 전체 블록을 4칸 더 내어쓴 뒤 저장·평가하도록 작업을
+좁힌다. AI는 파일 수정·컨테이너 시작·앱 실행·DB 삽입·API 호출을 하지 않았다.
+DB 재시작 막힘은 해결된 것으로 갱신하고 8강 실제 피드백 저장은 미확인으로 유지해 로컬 저장했다.
+
+같은 날 학습자가 완료를 보고했다. app.py의 30행 if문과 버튼이 최상위로 이동한 것은 확인했다.
+28행의 conversation_id 조회 한 줄만 Ask·spinner 안의 8칸 들여쓰기로 남아 있다.
+Ask가 False인 최초 표시·평가 클릭 재실행에서 이 할당이 실행되지 않아 이름 조회 오류가
+가능함을 설명한다. 전체 블록 이동을 다시 요구하지 않고 해당 한 줄만 최상위로 옮기도록
+작업을 좁힌다. 실행 중인 Docker와 읽기 전용 feedback 0건을 확인했으며 앱·API 실행,
+파일·DB 변경은 하지 않았다. 실제 피드백 저장·8강 완료는 미확인으로 유지하고 로컬 저장했다.
+
+같은 날 사용자가 남은 들여쓰기를 AI가 직접 수정하고 다음으로 진행하라고 요청했다.
+요청 범위에 따라 app.py의 conversation_id 조회 한 줄만 최상위로 이동했다. 다른 학습자 코드·
+저장 함수·DB·모델은 변경하지 않았다. 실제 app.py를 가짜 Streamlit·assistant·DB 모듈로
+격리해 최초 화면·Ask·+1·-1 실행을 확인했다. 질문 때만 모의 LLM·대화 저장이 한 번 호출되고,
+평가 클릭 때는 같은 대화 id로 모의 피드백을 전달하는 검사를 통과했다. 실제 앱 서버·API·
+DB 삽입은 실행하지 않았다. 실제 feedback는 0건인 상태로 확인했으므로 실제 사용자 평가 저장·
+독립 수행으로 확대하지 않는다. 이 한 줄 수정·모의 검증은 AI 도움으로 기록한다.
+
+사용자의 다음 구간 진행 요청에 따라 공식 09-built-in-judge.md를 확인해 연결한다.
+기존 evaluation_utils.py의 llm_structured_retry와 Luna 기본 모델을 재사용하며 helper를
+덮어쓰지 않는다. judge.py는 아직 없고 질문·답변만으로 관련성 세 단계와 설명을 반환하는
+범위부터 직접 작성하도록 안내한다. 실제 정답 검증과 구분하고, 앱 연결 시 추가 판정 호출의
+시간·비용이 생기는 점을 짚는다. 8강 실제 저장 확인은 남겨두고 9강 작성·실행·완료는 미확인이다.
+
+같은 날 사용자가 자료 최신성과 다운로드 실패를 이유로 계속 수강할지 검토를 요청했고,
+실패한 evaluation_utils.py 다운로드 주소를 제공했다. AI가 공식 9강 본문에 남은
+cohorts/2026/04-evaluation/code 경로의 HTTP 404와 현재 04-evaluation/code의 파일을 확인했다.
+기존 학습자 helper는 덮어쓰지 않았다. [4강 비용 예제](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/05-monitoring/04-metrics.md)의
+GPT-5.4 mini 입력·출력 단가 0.15/0.60과 [공식 모델 문서](https://developers.openai.com/api/docs/models/gpt-5.4-mini)의
+100만 토큰당 0.75/4.50달러 불일치도 확인했다. 같은 공식 모델 문서에서 Responses와 구조화 출력
+지원을 확인했으므로 모델명만으로 과정 전체가 낡았다고 판정하지 않는다.
+
+[공식 프로젝트 지침](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/project/)상 모니터링·실제 배포는
+필수가 아니다. 남은 모니터링을 선별하고 자기 데이터 프로젝트를 앞당기는 방향은 AI의 검토 제안이며,
+학습자가 채택한 새 수강 범위로 기록하지 않는다. 현재 9강 북마크·기존 미완료를 보존하며
+이번 조사는 추가 수강·실습 수행이 아니다. 강의·로드맵·외부 실습 코드는 변경하지 않았다.
+
+이후 사용자가 “여기까지만 마무리하고 다음으로 넘어가는” 방향을 요청했으나 AI가 이를 9강의
+단일 judge 예제까지 수행하는 뜻으로 오해해 안내·기록했다. 사용자는 “아니, 지금 멈추고 바로
+넘어가자”고 정정했다. 이에 9강 예제 마무리를 다음 행동에서 제외하고 Monitoring 9~14강을
+즉시 보류했다. 8강의 실제 피드백 저장 미확인과 AI 도움 이력은 보존하며 남은 확인을 전환의
+선행 조건으로 두지 않는다. 강의 전체를 완료한 것으로 처리하지 않는다.
+
+현재 활성 자료는 자기 데이터의 공식 프로젝트이며 제품·문서 선택 단계로 이동했다.
+공식 프로젝트의 사용자 문제·지식베이스·답변 검증 기준과 AI 사용 정책을 확인했다.
+기존 기술지원 문서 RAG 계획의 제품 후보로 FastAPI 공식 문서를 제안하고 사용자에게 선택을
+물었다. [공식 문서 원문](https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/index.md)을
+확인했으나 제품·데이터·새 실습 공간은 아직 선택·생성하지 않았다. 이번에는 기존 학습자 파일을
+수정·재실행하거나 API·DB를 호출하지 않았다. 직접 구현·실행과 결과의 첫 해석은 학습자가,
+공식 자료 안내·막힘 해결·리뷰는 AI가 맡는 방식을 유지한다.
+
+이후 사용자가 “FastAPI 공식 문서로 시작”을 선택했다. 공식 프로젝트의 자기 지식베이스 수집에
+연결해 영문 Tutorial의 기본 문서 5개를 첫 적용 범위로 안내한다. 정확한 주소와 프로젝트 목적은
+외부 실습 README에 정리했다. AI가 각 주소의 HTTP 200·본문 article 태그, 원본 Markdown의
+외부 코드 삽입 표시와 FastAPI의 MIT 이용 조건을 확인했다. 문서의 렌더링된 HTML과 수집 시각을
+남겨 스냅샷을 보존하는 방향이며 특정 FastAPI 릴리스에 고정한 데이터라고 부르지 않는다.
+
+AI가 기존 위치·상위 지침을 확인한 뒤 새 외부 폴더 fastapi-docs-assistant에 README·AGENTS·
+.gitignore와 빈 data/raw를 준비했다. 허브에는 실습 코드·환경·수집 원문을 만들지 않았다.
+핵심 수집·파싱 코드는 학습자가 직접 작성·실행할 부분으로 남겼다. Git 초기화·원격 생성·
+패키지 설치·유료 호출·실습 실행은 하지 않았으며 폴더와 문서 준비는 AI 도움으로 기록한다.
+첫 구현은 원본 HTML 보존과 문서 JSON 생성이며 수행·출력·첫 해석은 아직 미확인이다.
+
+이후 학습자가 BeautifulSoup 사용법과 id 선택을 질문했다. AI가 작은 HTML 예제·CSS 선택자·
+get_text·코드 공백 보존을 설명했다. 학습자가 h1의 자식 a.headerlink에 ¶가 들어 있다는 실제
+HTML을 제시했고 AI가 해당 링크를 decompose한 뒤 제목을 추출하는 짧은 코드를 안내했다.
+설명·코드 안내는 도움으로 구분하며 독립 숙달로 기록하지 않는다.
+
+같은 날 학습자가 완료를 보고했다. AI가 ingest.py를 실행하지 않고 읽어 5개 경로 순회·본문
+article 선택·h1과 headerlink 처리·JSON 저장을 확인했다. 실제 루트 documents.json을 읽어
+서로 다른 URL 5개와 필수 필드·비어 있지 않은 본문, 모든 제목의 ¶ 제거를 확인했다.
+첫 코드 예제에는 줄바꿈·들여쓰기가 남아 있으나 모든 코드 예제의 서식을 검증한 것은 아니다.
+.venv 존재와 의존성 선언을 확인했으며 패키지 설치나 수집 스크립트를 대신 실행하지 않았다.
+
+data/raw가 비어 있고 코드에 원본 저장이 없으며 fetched_at은 시간대 정보 없는 문자열이다.
+원래 수집 범위 중 원본 HTML과 UTC 시각 보완을 남긴다. HTTP timeout·raise_for_status도
+아직 없음을 확인해 권장 사항으로 안내한다. 저장된 JSON을 수집 결과로 확인했으며
+검색·답변·평가를 구현했거나 프로젝트 전체가 완료된 것으로 확대하지 않는다.
+
+같은 날 학습자가 원본 HTML 저장과 UTC 보완 완료를 보고했다. AI가 ingest.py를 실행하지
+않고 읽어 캐시 재사용·JSON 문자열 저장·datetime.now(UTC).isoformat()을 확인했다.
+계획했던 data/raw 대신 실제 raw 폴더의 파일 5개를 읽어 응답 HTML 문자열로 복원됨을 확인했고,
+documents.json에도 기존 문서 5개·비어 있지 않은 본문과 UTC 오프셋이 남아 있음을 확인했다.
+
+파일 확장자는 .html이나 실제 저장 형식은 JSON 문자열이며 캐시 재사용 시 fetched_at이
+처리 시각으로 바뀌는 한계가 있다. 실제 다운로드 시각 보존과 형식 정리·HTTP 오류 처리는
+미완료로 남긴다. 수집 첫 버전의 확인 범위와 제한을 구분해 README를 동기화했고 학습자
+수집 코드·저장 데이터는 수정하거나 재실행하지 않았다.
+
+다음은 공식 5강 Search와 기존 자기 코드의 minsearch Index·fit·search를 FastAPI 문서에
+적용하는 단계다. 기존 FAQ의 question·section·answer·course 대신 현재 title·text 필드를
+사용하고 초기에는 필터를 두지 않는다. 영문 어휘 검색 기준선을 먼저 만들며 한국어 질의나
+의미 검색을 지원한다고 확대하지 않는다. search.py 작성·패키지 추가·실행·검색 품질 확인은
+아직 수행되지 않았다. 예시 질문과 출력 안내는 AI 도움이며 새 공식 과제나 반복 시험이 아니다.
+
+이후 학습자가 검색 구현 완료를 보고했다. AI가 search.py를 읽어 documents.json 로딩,
+minsearch Index의 title·text 필드와 빈 keyword_fields, fit과 영문 HTTPException 질문의
+search 호출을 확인했다. minsearch 의존성 선언도 확인했다. 현재 num_results는 5이고
+결과 목록 전체를 출력한다. 실습 폴더에 별도로 저장된 검색 결과는 찾지 못했으며 실행은
+학습자 보고로 구분한다. 실제 순위·관련성 해석이나 검색 품질이 확인됐다고 기록하지 않는다.
+
+search.py의 from ingest import DOCUMENT_PATH는 경로만 가져오는 동시에 ingest의 최상위
+수집·캐시 처리·JSON 재저장 코드도 실행한다. 현재 코드와 Python 공식 모듈 동작을 확인해
+검색 파일에서 JSON 경로를 직접 계산하도록 안내한다. 공통 설정 모듈이나 새 추상화를 추가하지
+않고 기존 Path 사용 패턴을 재사용한다. 결과는 상위 3개 제목·URL·본문 일부로 좁혀 직접
+확인하도록 안내한다. AI는 두 스크립트의 구문 파싱만 했으며 import·검색·수집 재실행,
+학습자 코드·데이터 수정·API 호출은 하지 않았다. 진도와 README의 구현 상태만 갱신했다.
+
+검토 중 학습자가 영어 문서 수집을 한국어 버전으로 바꿔 다시 모았고 query도 임시로 바꿨다고
+알렸다. AI가 최신 소스를 다시 읽어 /ko/tutorial과 data/raw 경로로 변경된 것을 확인했다.
+documents.json에는 첫걸음·경로 매개변수·쿼리 매개변수·요청 본문·오류 처리 문서 5개와
+한국어 본문이 저장돼 있고 해당 캐시 5개에도 html lang=ko가 있다. 예전 raw 경로와 영어
+문서 기준을 현재 상태로 유지하지 않고 README·재개 위치를 사용자 변경에 맞춰 조정했다.
+
+현재 q는 한국어 문장이고 API명에 HTTPExceptioni 오타가 있다. 설치된 minsearch Index의
+기본 단어 토큰 패턴을 읽어 API명과 한국어 조사가 붙으면 하나의 토큰으로 처리될 수 있음을
+확인했다. 임시 질문 선택은 존중하며 API명 오타·단어 경계와 ingest import 부작용을 짚는다.
+한국어 문서로 바뀐 것만으로 검색 관련성·품질이 검증됐다고 기록하지 않는다. 학습자 코드·
+데이터는 수정하거나 재실행하지 않았고 실제 검색 출력은 계속 미확인이다.
+
+이후 사용자가 “너가 직접 실행해보고 다음”이라고 명시해 이번 검색 검증 실행을 위임했다.
+최신 search.py는 ingest import를 제거하고 자체 Path로 데이터 경로를 계산하며 num_results=3이다.
+AI가 기존 가상환경에서 실제 search.py를 실행해 현재 질문 “HTTPExceptioni을 어떻게 발생시킬 수
+있나요?”의 결과가 첫걸음 1위·오류 처리 2위임을 확인했다. 같은 인덱스에 소스를 바꾸지 않고
+확인용 질문 “HTTPException 발생시키는 방법”을 넣자 오류 처리 1개가 반환됐다.
+
+이 비교는 오타·조사·질문 표현을 함께 바꾼 것이므로 순위 차이를 오타 하나의 효과로 단정하지
+않는다. 현재 검색의 동작과 질문 표현에 따른 차이를 관찰한 것이며 일반 검색 품질 평가는 아니다.
+documents.json의 실행 전후 해시가 같아 검색이 수집 데이터를 다시 쓰지 않음을 확인했다.
+소스는 수정하지 않았고 수집기·LLM·유료 API는 실행하지 않았다. 실행·해석 대행은 AI 도움으로
+구분하며 결과는 외부 outputs/search-check-20261030T065708046121Z.json에 보존했다.
+
+공식 6강과 7강 및 기존 rag_helper.py를 읽어 다음 연결을 확인했다. 이번 직접 작성 범위는
+공식 6강의 문맥·프롬프트를 자기 데이터의 title·url·text에 적용하는 부분이다. 실제 API 연결은
+프롬프트를 확인한 뒤 이어간다. build_context·build_prompt의 새 구현·실행·완료는 아직 미확인이다.
+
+이후 학습자가 프롬프트 작성 완료를 보고했다. 최신 저장본에는 build_context가 제목·본문을
+합치는 부분까지 작성돼 있고 URL은 포함하지 않는다. build_prompt는 pass이며 고정 지시문과
+프롬프트 출력 호출은 아직 없다. AI가 앞서 위임된 무비용 검증 범위에서 실제 search.py를
+실행한 뒤 두 함수를 직접 호출해 확인했다. build_context의 문자열 길이는 19,809자이고
+검색 결과의 제목·본문은 모두 있지만 두 출처 URL이 누락됐다. build_prompt의 반환값은 None이다.
+
+현재 저장본의 부분 수행을 확인한 것이며 프롬프트 완성·LLM 답변 생성으로 진급하지 않는다.
+에디터의 미저장 변경 여부는 확인하지 못했다. 소스·수집 데이터는 수정하지 않았고 데이터
+해시는 실행 전후 같았다. 실행·검증·첫 결과 해석은 AI 도움으로 구분하고
+outputs/prompt-check-20261030T070821791956Z.json에 근거를 저장했다. README도 부분 구현과
+남은 URL·반환 문자열·출력 연결에 맞춰 갱신했다. 수집기·LLM·유료 호출은 실행하지 않았다.
+
+이후 학습자가 보완 완료를 보고했다. AI가 최신 search.py와 두 함수를 실행해 build_context의
+제목·URL·본문 포함을 확인했고 문자열 길이는 19,919자다. build_prompt는 이제 문자열을
+반환하고 질문도 포함하지만 search_results 리스트를 그대로 문자열화한다. 정리된 문맥은
+프롬프트에 없고 build_context를 호출하지 않는다. URL 누락·None 반환 문제는 해결됐으며
+함수 연결·고정 지시문·출력 연결은 아직 남아 있음을 구분했다.
+
+남은 연결은 다음 LLM 호출 구현과 함께 보완하도록 안내한다. 공식 7강과 기존 자기
+rag_helper.py의 Responses 호출 패턴을 재사용하고 기존 Luna 모델을 유지한다. OpenAI Docs
+스킬과 로컬 SDK를 확인하고 [공식 텍스트 생성 안내](https://developers.openai.com/api/docs/guides/text?lang=python)를
+검색·열어 instructions·input과 output_text 사용법을 대조했다. 새 의존성 설치·키 설정·API 호출은
+학습자가 직접 수행할 다음 범위이며 에이전트가 대신 실행하지 않았다.
+
+실행·첫 검증 해석은 AI 도움으로 기록하고 outputs/prompt-check-20261030T071706695295Z.json에
+근거를 보존했다. 소스·수집 데이터는 수정하지 않았고 실행 전후 데이터 해시는 같다.
+프롬프트 연결·LLM 답변·출처 정확성·평가가 완료됐다고 기록하지 않는다.
+
+이후 학습자가 구현 도중 막혔다고 보고했다. 최신 저장본에서는 build_prompt가 build_context를
+호출하고 INSTRUCTIONS·OpenAI()·Luna Responses 호출과 output_text 반환도 작성돼 있다.
+다만 맨 아래는 검색 결과만 출력하고 프롬프트·llm 함수는 호출하지 않는다. .env 파일은
+존재하지만 load_dotenv는 아직 없다. 환경변수로 이미 키를 설정했는지는 확인하지 않았으며
+키 파일 내용은 읽지 않았다. 현재 지시문은 근거 사용·근거 부족 시 거절을 포함한다.
+
+AI가 OpenAI 생성자를 모의 클라이언트로 대체해 현재 스크립트와 함수 연결을 확인했다.
+스크립트 자체의 모델 요청은 0회였고 두 함수를 수동 연결하면 모의 요청 1회와 모의 답변이
+반환됐다. 프롬프트에는 질문과 검색 문서 URL이 모두 있고 developer/user 역할 및 Luna
+모델도 확인했다. 이 검사는 실제 인증·API 동작·답변 품질을 증명하지 않는다.
+
+학습자에게 .env를 클라이언트 생성 전에 불러오고 마지막 함수 호출·답변 출력을 연결하는
+작은 단계로 좁혀 안내한다. 한국어 답변·출처 URL 조건도 지시문에 포함하도록 안내한다.
+이는 오류 해결 설명·모의 실행 도움이며 소스·데이터·키는 변경하지 않았다. 데이터 해시도
+유지됐다. 실제 모델 요청·유료 실행·검색/답변 품질 평가는 수행하지 않았다.
+
+이후 학습자가 연결 완료를 보고했다. 최신 search.py에는 load_dotenv가 클라이언트 생성 전에
+있고 질문의 HTTPExceptioni 오타도 수정됐다. 마지막 부분에서 프롬프트 생성·llm 호출·답변
+출력이 연결됐다. 앞서 맡긴 직접 실행 검증에 따라 현재 Luna 요청 1건을 실행한다고 안내하고,
+자동 재시도 0·타임아웃 60초로 제한한 런타임 클라이언트로 실제 스크립트를 실행했다.
+소스와 입력 모델·프롬프트는 바꾸지 않았고 기존 키 환경을 사용하되 키 값은 출력·기록하지 않았다.
+
+실제 모델 응답은 completed이며 검색 결과는 오류 처리 1위·첫걸음 2위다. 한국어 답변은
+raise HTTPException, status_code=404, detail과 JSON 응답을 설명했다. 해당 원문과 핵심 설명을
+대조해 부합함을 확인했으나 답변에는 출처 URL이 없다. 입력 7,014·출력 217 토큰이 기록됐으며
+일반 품질 평가·성능 벤치마크·가격 계산이나 학습자의 독립 수행으로 확대하지 않는다.
+
+결과는 outputs/rag-run-20261030T080422211132Z.json에 보존했고 데이터 해시는 실행 전후 같다.
+이번 실제 요청·첫 출력 해석은 AI 도움이다. 재실행이나 추가 모델 요청은 하지 않았다.
+공식 8강을 읽고 출처 지시 보완과 rag(question) 재사용·예제 main 구분을 다음 범위로 안내한다.
+공식 8강 클래스 전체를 새로 완주하거나 수집기를 다시 만드는 과제로 확대하지 않는다.
+rag 함수·main 구분·출처 URL 출력 보완·고정 평가셋은 아직 미구현·미확인이다.
+
+이후 학습자가 완료를 보고했다. rag(question)과 한국어·URL 지시는 반영됐으나 예제 호출은
+최상위에 남아 있다. AI가 실제 모듈을 모의 클라이언트로 import해 1회 호출을 확인했다.
+키 로딩도 대체해 실제 키·API는 사용하지 않았고 데이터 해시는 같다. 결과는
+outputs/import-check-20261030T082007693632Z.json에 남겼다. 다음은 맨 아래 실행부만 main 조건으로
+구분하는 수정이며 함수 전체를 다시 작성하는 과제가 아니다. 새 출처 출력과 재사용 완료는 미확인이다.
+
+이후 학습자가 완료를 보고했고 main 구분이 반영된 최신 저장본을 확인했다. AI의 모의 import
+검사에서 모델 호출은 0회였고, 이어 실제 예제 한 건을 재시도 없이 실행해 한국어 답변과
+오류 처리 문서 URL 포함을 확인했다. 소스·데이터는 수정하지 않았으며 근거는
+outputs/rag-verified-20261030T082838825720Z.json에 남겼다. 호출·첫 해석은 AI 도움이다.
+
+공식 Module 4 목차·검색 지표 원문과 기존 자기 search-evaluation.ipynb의 hit_rate·mrr를
+확인했다. 다음은 자체 프로젝트의 첫 검색 평가이며 답할 수 있는 질문 10개·기대 출처 URL을
+직접 작성하고 기존 함수를 적용한다. 이 개수는 초기 적용 범위이며 공식 수료 기준이 아니다.
+질문셋·평가 코드·점수는 아직 없고 모델을 이용한 일괄 평가도 실행하지 않았다.
+
+이후 사용자가 “자료는 네가 구성해줘”라고 요청해 평가 데이터 작성을 위임했다. AI가 저장된
+문서 스냅샷을 읽어 한국어 질문 10개를 작성하고 모든 기대 URL과 근거 구간을 대조했다.
+question·expected_urls 형식을 유지했고, Swagger UI/ReDoc 질문은 두 문서에 답이 있어
+두 URL을 허용했다. AI가 만든 개발 평가셋이며 독립 테스트·운영 품질 검증으로 확대하지 않는다.
+
+자료 작성 중 evaluate_search.py에 학습자의 rag 반복 호출이 추가된 것을 발견했다. 사용자에게
+현재 루프는 모델 요청 10건을 만들며 이번 검색 평가는 index.search로 바꿔야 함을 알렸다.
+해당 코드와 수집 데이터는 보존했고 자료 준비 중 점수 계산·모델 호출은 하지 않았다.
+
+
+이후 사용자가 URL 추출·관련성 1/0·HitRate@3·MRR@3 계산을 질문했고 AI가 실제 코드의
+rag 반환 문자열과 index.search 문서 목록의 차이, 딕셔너리 URL 조회·목록 포함 비교,
+첫 정답의 역순위와 전체 평균을 작은 예시로 설명했다. 설명을 독립 수행으로 기록하지 않는다.
+
+이어 사용자가 “너가 모범코드를 구성해주고 다음으로 넘어가자”라고 명시적으로 위임했다.
+그 시점의 학습자 evaluate_search.py는 이미 OpenAI 모듈을 가져오지 않는 검색 전용 Index
+구성과 질문 루프를 작성한 상태였다. AI가 이를 바탕으로 URL 관련성·HitRate·MRR 함수,
+질문별 결과와 입력 해시 저장·main 구분을 완성했다. 이전 rag 반복 호출 경고는 과거 상태다.
+
+AI가 고정된 한국어 문서 5개·질문 10개에 실제 평가를 실행했다. HitRate@3는 1.0000,
+MRR@3는 0.8333이다. 첫 정답이 1위인 질문은 7개, 2위는 2개, 3위는 1개다.
+2번 최소 앱·10번 detail 자료형 질문은 2위, 8번 경로·쿼리·본문 구분 질문은 3위였다.
+근거는 외부 outputs/search-evaluation.json이며 허브에 평가 코드·결과를 복제하지 않았다.
+
+구현·실행·첫 해석은 AI 도움이다. 모의 순위 6개로 대체 URL·짧은/빈 결과·첫 정답만 반영·
+상위 3개 제한을 확인했고 빈 질문셋은 검색 전에 거절한다. 문서·질문셋·기존 search.py와 키는
+변경하지 않았고 모델 요청은 없었다. 이 작은 개발셋의 검색 적중이 답변 품질·운영 성능이나
+프로젝트 전체 완료를 뜻하지 않는다. 공식 6강의 가중치 비교를 다음 행동으로 안내하며,
+튜닝 구현·추가 모델 호출·답변 평가·API 구현은 아직 하지 않았다.
+
+
+이후 학습자가 title 가중치별 비교 완료와 결과 동일을 보고했다. 저장 코드에는 title=2.0·
+text=5.0 검색 호출이 있었고 outputs/search-evaluation.json은 기존 기준선과 내용·입력 해시가
+같았다. 수동 비교의 개별 실행 이력·별도 학습자 비교 파일은 확인되지 않아 보고와 구분한다.
+
+AI가 무비용 검색 검증으로 text=1.0을 고정한 title=1.0/2.0/5.0과 현재 코드의 2.0/5.0을
+재현했다. 네 설정 모두 HitRate@3=1.0000, MRR@3=0.8333이며 질문별 상위 3개 URL 순서까지
+동일했다. 제목 인덱스 어휘와 질문 토큰을 대조했을 때 10개 중 5개는 제목 점수가 0이었다.
+나머지 질문도 이번 가중치 범위에서 순위는 달라지지 않았다. 원인 확인·재현은 AI 도움이며
+일반적인 가중치 효과나 한국어 검색 품질 전체에 대한 결론으로 확대하지 않는다.
+
+AI 검증 결과는 외부 outputs/search-tuning-check-20261030T093327Z.json에 저장했다.
+기존 학습자 코드·문서·질문·출력과 키는 수정하지 않았고 모델 호출도 없었다. 별도 학습자
+비교 파일을 새로 쓰도록 반복 요구하지 않고, 개선 근거가 없는 현 단계에서는 기존 RAG의
+기본 1:1 검색 설정으로 다음 답변 기록 단계에 연결한다.
+
+공식 11·12강 원문을 확인했다. 다음 범위는 evaluate_rag.py에서 기존 rag를 사용해 첫 질문
+1개의 답변을 생성·저장하는 부분이다. FAQ answer_orig 대신 현재 expected_urls의 저장
+문서 본문을 평가 대조용으로 연결한다. 이는 실제 RAG에 정답 출처를 강제로 주입하는 것이
+아니며, 답변 기록 준비를 답변 품질 평가 완료로 기록하지 않는다. 아직 새 파일 생성·모델
+요청·10문항 일괄 생성·LLM judge 실행은 하지 않았다.
+
+
+이후 학습자가 답변 기록 구현 도중 막혔다고 보고했다. 최신 evaluate_rag.py에는 문서·질문
+JSON 로딩과 첫 질문 rag 호출이 작성돼 있으나 반환 문자열을 search_results로 이름 붙인 뒤
+result["url"]을 조회하는 코드가 있다. 다음 줄의 question 변수도 현재 범위에 정의돼 있지 않다.
+AI는 코드를 읽어 이 반환형·변수 문제를 설명했으며, 실제 오류 출력이나 모델 응답은 확인하지
+않았다. 코드를 수정하거나 재실행하지 않았고 새 모델 요청도 하지 않았다.
+
+AI는 첫 항목 record·answer_llm 연결과, 이미 읽은 documents에서 expected_urls에 해당하는
+url·title·text를 대조 자료로 고르는 작은 코드 예시를 제공한다. 전체 기록·저장 구현은
+학습자 다음 차례로 남긴다. 검색 관련성 계산을 반복하는 별도 과제를 만들지 않으며,
+이 설명·부분 구현 확인을 답변 생성·저장 완료나 독립 숙달로 기록하지 않는다.
+
+
+이후 학습자가 보완 완료를 보고했다. 검토 중 최초 저장본은 대조 문서만 직렬화했으나,
+사용자의 추가 완료 보고 뒤 최신 저장본에는 question·expected_urls·answer_llm·
+reference_documents를 result로 묶어 저장하는 코드가 생겼다. rag 반환형·미정의 변수
+문제는 현재 코드에서 해결됐으며 변경을 덮어쓰지 않았다.
+
+다만 34행이 record["exprected_urls"]로 입력 키를 잘못 조회한다. AI가 정적 문법과 실제
+질문 JSON의 키를 대조해 expected_urls 오타를 확인했다. outputs/rag-answers.json은 아직
+없어 실제 답변·저장 결과를 검토할 수 없다. 실행 시 모델 요청 뒤 이 키 조회에서 막힐 수
+있어 AI는 실습을 재실행하지 않았다. 오타를 고친 첫 질문 1개 저장 확인을 다음 행동으로
+남기며, 안내·코드 작성 자체를 답변 평가 완료나 독립 숙달로 기록하지 않는다.
+
+
+이후 학습자가 다시 완료를 보고했고 최신 코드의 expected_urls 오타 수정을 확인했다.
+outputs/rag-answers.json이 실제로 생겼으며 첫 질문의 question·expected_urls·answer_llm·
+reference_documents를 포함하는 단일 딕셔너리다. AI가 저장 JSON을 읽어 질문·URL이 평가셋
+첫 항목과 일치하고, 대조 문서 2개의 url·title·text가 corpus와 동일함을 확인했다.
+
+저장 답변은 기본 FastAPI 앱의 Swagger UI 주소를 http://127.0.0.1:8000/docs,
+ReDoc 주소를 http://127.0.0.1:8000/redoc로 안내하고 첫걸음 문서 URL을 포함한다.
+AI가 두 주소·도구명을 저장 문서 본문과 대조해 부합함을 확인했다. 코드 정적 문법·입력 키와
+저장 구조도 확인했으며 학습자 소스·데이터·JSON을 수정하거나 모델을 재실행하지 않았다.
+이 검토는 AI 도움이다. 실제 실행 횟수·사용량·그때의 검색 순위는 기록돼 있지 않아 추정하지
+않으며, 첫 답변의 수동 확인을 10문항 품질 평가나 독립 숙달로 확대하지 않는다.
+
+다음은 공식 12강의 나머지 질문 답변 수집 구간이다. 기존 첫 기록을 재사용하고 남은 9개를
+순차 처리해 총 10개 기록 리스트를 저장하도록 안내한다. 이는 정상 완료 시 새 모델 호출
+9건을 수반한다. 일괄 수집 구현·실행·전체 답변 검토와 13강 judge 실행은 아직 미확인이다.
 
 ## 이전 작업으로 돌아갈 때
 
