@@ -1,0 +1,95 @@
+track_name: LLM Core & Research Engineer
+phases:
+  - id: phase-1-foundations
+    title: "Phase 1: Neural Foundations"
+    goal: "Master scalar autograd, manual backpropagation, and character-level neural language models from scratch."
+    modules:
+      - id: p1-m1-autograd
+        title: "Scalar Autograd Engine (micrograd)"
+        status: active
+        primary_source: "Karpathy micrograd"
+        lab_dir: "labs/01-foundations"
+        target_concepts:
+          - autograd
+          - backpropagation
+        definition_of_done: "Implement scalar Value autograd with topological backward pass and verify gradients against PyTorch."
+      - id: p1-m2-makemore-mlp
+        title: "Character-Level Language Models (makemore)"
+        status: locked
+        primary_source: "Karpathy makemore (Bigram, MLP, BatchNorm, WaveNet)"
+        lab_dir: "labs/01-foundations"
+        target_concepts:
+          - cross-entropy-loss
+          - backpropagation
+        definition_of_done: "Train Bigram/MLP/WaveNet character models, diagnose activation/gradient health, and pass manual backprop checks."
+
+  - id: phase-2-llm-from-scratch
+    title: "Phase 2: LLM Architecture & Pretraining from Scratch"
+    goal: "Build a byte-level BPE tokenizer and a GPT-style decoder-only LLM with pretraining and finetuning on 8GB VRAM."
+    modules:
+      - id: p2-m1-tokenization
+        title: "Byte-Level BPE Tokenization (minbpe)"
+        status: locked
+        primary_source: "Karpathy minbpe"
+        lab_dir: "labs/02-llm-from-scratch"
+        target_concepts: []
+        definition_of_done: "Implement BasicTokenizer and RegexTokenizer with lossless UTF-8 encode/decode round-trip tests."
+      - id: p2-m2-gpt-architecture
+        title: "Attention & GPT Architecture (Raschka Ch.2-4)"
+        status: locked
+        primary_source: "Sebastian Raschka - Build a Large Language Model (From Scratch) Ch.2-4"
+        lab_dir: "labs/02-llm-from-scratch"
+        target_concepts: []
+        definition_of_done: "Implement causal multi-head self-attention, LayerNorm, GELU FFN, and GPT forward pass with shape-verified tests."
+      - id: p2-m3-pretraining-finetuning
+        title: "Pretraining & Finetuning (Raschka Ch.5-7)"
+        status: locked
+        primary_source: "Sebastian Raschka - Build a Large Language Model (From Scratch) Ch.5-7"
+        lab_dir: "labs/02-llm-from-scratch"
+        target_concepts: []
+        definition_of_done: "Pretrain a small GPT model, implement decoding strategies, and run classification and instruction finetuning within 8GB VRAM."
+
+  - id: phase-3-reasoning-and-scale
+    title: "Phase 3: Reasoning Models & End-to-End Training"
+    goal: "Understand inference-time scaling, verifiable RL reasoning loops, and end-to-end chat LLM training pipelines."
+    modules:
+      - id: p3-m1-reasoning-models
+        title: "Reasoning LLMs & RLVR (Raschka Reasoning)"
+        status: locked
+        primary_source: "Sebastian Raschka - Build a Reasoning Model (From Scratch)"
+        lab_dir: "labs/03-reasoning-and-scale"
+        target_concepts: []
+        definition_of_done: "Implement verifier-backed evaluation, inference-time scaling heuristics, and a minimal RLVR training loop."
+      - id: p3-m2-nanochat
+        title: "End-to-End Mini Chat LLM Pipeline (nanochat)"
+        status: locked
+        primary_source: "Karpathy nanochat"
+        lab_dir: "labs/03-reasoning-and-scale"
+        target_concepts: []
+        definition_of_done: "Trace and reproduce a scaled-down pretraining-to-SFT chat pipeline with throughput and VRAM accounting."
+
+  - id: phase-4-systems-and-research
+    title: "Phase 4: LLM Systems, Post-Training & Paper Reproduction"
+    goal: "Bridge into systems-level LLM engineering, modern post-training alignment, and independent paper reproduction."
+    modules:
+      - id: p4-m1-cs336-systems
+        title: "LLM Systems & Scaling (Stanford CS336)"
+        status: locked
+        primary_source: "Stanford CS336 (private external workspace per official policy)"
+        lab_dir: "labs/04-systems-and-research"
+        target_concepts: []
+        definition_of_done: "Complete selected CS336 modules in an external private workspace following official AI/publicity rules and synthesize public concept notes."
+      - id: p4-m2-smol-posttraining
+        title: "Post-Training, Alignment & Eval (smol-course)"
+        status: locked
+        primary_source: "Hugging Face smol-course"
+        lab_dir: "labs/04-systems-and-research"
+        target_concepts: []
+        definition_of_done: "Run SFT, preference optimization (DPO/ORPO), and reproducible evaluation on a small open model within local GPU limits."
+      - id: p4-m3-paper-reproduction
+        title: "Research Paper Reproduction & Ablation"
+        status: locked
+        primary_source: "Selected arXiv LLM research paper"
+        lab_dir: "labs/04-systems-and-research"
+        target_concepts: []
+        definition_of_done: "Reproduce a core algorithmic claim from a target LLM paper with controlled ablations and a concise technical write-up."

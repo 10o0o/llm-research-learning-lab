@@ -1,0 +1,8 @@
+updated_at: 2026-12-09
+active_phase: phase-1-foundations
+active_module: p1-m1-autograd
+active_lab: labs/01-foundations
+next_action: "Read wiki/concepts/autograd.md and build scalar Value autograd engine in labs/01-foundations/."
+blocked_on: []
+recent_focus: []
+pending_reviews: []

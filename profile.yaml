@@ -1,0 +1,11 @@
+north_star: LLM Core & Research Engineer
+background: Software engineer building deep first-principles mastery in LLM pretraining, post-training, and systems research
+hardware: RTX 5060 Laptop (8GB VRAM), Linux
+weekly_hours: 12
+tutor_style: balanced
+public_repo: true
+preferences:
+  - Explain concepts in Korean with code, identifiers, and tensor shapes verbatim in English
+  - Always include intuition, equations, concrete small examples, and tensor shapes
+  - Learner writes core lab implementations, runs experiments, and states the first interpretation before AI critique
+  - Use spaced-repetition Feynman reviews to convert implemented knowledge into solid mastery

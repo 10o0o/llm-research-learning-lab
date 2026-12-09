@@ -29,4 +29,4 @@ sync-index: ## Regenerate wiki/index.md from wiki frontmatter
 status: ## Show concise Learning OS status dashboard
 	uv run learn status
 
-check: lint typecheck test ## Run all deterministic checks
+check: lint typecheck test validate ## Run all deterministic checks
