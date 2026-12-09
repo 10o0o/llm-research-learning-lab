@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from pathlib import Path
 
 from learning_os.models import ConceptCategory, ConceptFrontmatter, MasteryLevel
+from learning_os.parser import parse_markdown_frontmatter
 
 WIKI_CATEGORIES: tuple[ConceptCategory, ...] = ("concepts", "patterns", "pitfalls")
 MASTERY_LEVELS: tuple[MasteryLevel, ...] = (
@@ -74,3 +76,38 @@ def render_wiki_index(concepts: Sequence[ConceptFrontmatter]) -> str:
             )
 
     return "\n".join(lines) + "\n"
+
+
+def load_wiki_concepts(root: Path) -> list[tuple[Path, ConceptFrontmatter]]:
+    """Load and validate all concept notes under wiki/{concepts,patterns,pitfalls}/*.md."""
+    entries: list[tuple[Path, ConceptFrontmatter]] = []
+    wiki_root = root / "wiki"
+    for category in WIKI_CATEGORIES:
+        category_dir = wiki_root / category
+        if not category_dir.is_dir():
+            continue
+        for md_path in sorted(category_dir.glob("*.md")):
+            text = md_path.read_text(encoding="utf-8")
+            frontmatter, _ = parse_markdown_frontmatter(text, ConceptFrontmatter)
+            entries.append((md_path, frontmatter))
+    return entries
+
+
+def find_concept_file(root: Path, concept_id: str) -> Path | None:
+    """Locate a wiki concept note by its kebab-case ID across wiki categories."""
+    wiki_root = root / "wiki"
+    for category in WIKI_CATEGORIES:
+        candidate = wiki_root / category / f"{concept_id}.md"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def sync_wiki_index(root: Path) -> tuple[Path, int]:
+    """Deterministically regenerate wiki/index.md from all validated wiki notes."""
+    entries = load_wiki_concepts(root)
+    concepts = [fm for _, fm in entries]
+    index_path = root / "wiki" / "index.md"
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    index_path.write_text(render_wiki_index(concepts), encoding="utf-8")
+    return index_path, len(concepts)
