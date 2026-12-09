@@ -6,9 +6,9 @@
 ## Directory Layout
 
 - [01-foundations/](01-foundations/README.md) — Phase 1: `micrograd`, `makemore` (autograd, manual backprop, character-level LMs)
-- `02-llm-from-scratch/` — Phase 2: `minbpe`, Raschka Ch.2–7 (BPE, attention, GPT pretraining & finetuning)
-- `03-reasoning-and-scale/` — Phase 3: Raschka Reasoning, `nanochat` (inference scaling, RLVR, mini chat pipeline)
-- `04-systems-and-research/` — Phase 4: `smol-course`, paper reproduction (Stanford CS336 공식 과제는 외부 비공개 공간에서 수행)
+- `02-llm-from-scratch/` — Phase 2: `minbpe`, Raschka Ch.2–7 & Bonus (BPE, GPT pretraining/finetuning, Llama 3/Qwen3/MoE 현대 아키텍처)
+- `03-reasoning-and-scale/` — Phase 3: `nanochat`, `smol-course` *(VLM Optional)*, Raschka Reasoning (mini chat pipeline, SFT/DPO/QLoRA/Eval, GRPO/RLVR + Code Verifier)
+- `04-systems-and-research/` — Phase 4: Inference Systems(Roofline·KV Cache·Quantization·Speculative Decoding), paper reproduction (Stanford CS336 A2/A3–A4 공식 과제는 외부 비공개 공간에서 수행)
 
 ## Environment & Public Safety Rules
 

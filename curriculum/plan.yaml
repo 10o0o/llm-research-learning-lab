@@ -21,75 +21,141 @@ phases:
         target_concepts:
           - cross-entropy-loss
           - backpropagation
-        definition_of_done: "Train Bigram/MLP/WaveNet character models, diagnose activation/gradient health, and pass manual backprop checks."
+          - batchnorm-vs-layernorm
+        definition_of_done: "Train Bigram/MLP/WaveNet character models, diagnose activation/gradient health, pass manual backprop checks, and explain why autoregressive LLMs replace BatchNorm with LayerNorm/RMSNorm."
 
   - id: phase-2-llm-from-scratch
-    title: "Phase 2: LLM Architecture & Pretraining from Scratch"
-    goal: "Build a byte-level BPE tokenizer and a GPT-style decoder-only LLM with pretraining and finetuning on 8GB VRAM."
+    title: "Phase 2: Modern LLM Architecture & Pretraining from Scratch"
+    goal: "Build a byte-level BPE tokenizer, a GPT-style decoder-only LLM, and upgrade it to modern Llama 3 / Qwen3 Dense & MoE architectures on 8GB VRAM."
     modules:
       - id: p2-m1-tokenization
         title: "Byte-Level BPE Tokenization (minbpe)"
         status: locked
         primary_source: "Karpathy minbpe"
         lab_dir: "labs/02-llm-from-scratch"
-        target_concepts: []
-        definition_of_done: "Implement BasicTokenizer and RegexTokenizer with lossless UTF-8 encode/decode round-trip tests."
+        target_concepts:
+          - byte-level-bpe
+          - tokenization-compression
+        definition_of_done: "Implement BasicTokenizer and RegexTokenizer with lossless UTF-8 encode/decode round-trip tests and measure compression ratios across text and code."
       - id: p2-m2-gpt-architecture
         title: "Attention & GPT Architecture (Raschka Ch.2-4)"
         status: locked
         primary_source: "Sebastian Raschka - Build a Large Language Model (From Scratch) Ch.2-4"
         lab_dir: "labs/02-llm-from-scratch"
-        target_concepts: []
+        target_concepts:
+          - causal-self-attention
+          - multi-head-attention
+          - layernorm-and-residuals
         definition_of_done: "Implement causal multi-head self-attention, LayerNorm, GELU FFN, and GPT forward pass with shape-verified tests."
       - id: p2-m3-pretraining-finetuning
         title: "Pretraining & Finetuning (Raschka Ch.5-7)"
         status: locked
         primary_source: "Sebastian Raschka - Build a Large Language Model (From Scratch) Ch.5-7"
         lab_dir: "labs/02-llm-from-scratch"
-        target_concepts: []
-        definition_of_done: "Pretrain a small GPT model, implement decoding strategies, and run classification and instruction finetuning within 8GB VRAM."
+        target_concepts:
+          - autoregressive-pretraining
+          - decoding-strategies
+          - instruction-finetuning
+        definition_of_done: "Pretrain a small GPT model, implement decoding strategies (temperature/top-k/top-p), and run classification and instruction finetuning within 8GB VRAM."
+      - id: p2-m4-modern-architectures
+        title: "Modern LLM Architectures (Llama 3, Qwen3 & MoE)"
+        status: locked
+        primary_source: "Sebastian Raschka - LLMs-from-scratch Bonus (GPT-2 -> Llama 3 / Qwen3 Dense & MoE) + DeepSeek MLA & Hybrid Attention notes"
+        lab_dir: "labs/02-llm-from-scratch"
+        target_concepts:
+          - rmsnorm
+          - rope
+          - swiglu
+          - grouped-query-attention
+          - mixture-of-experts
+          - multi-head-latent-attention
+        definition_of_done: "Upgrade the GPT block to a modern Llama3/Qwen3 architecture (Pre-RMSNorm, RoPE, SwiGLU, GQA, QK-Norm) plus a minimal sparse MoE router with load-balancing verification, and document MLA and hybrid/linear attention tradeoffs in wiki notes."
 
   - id: phase-3-reasoning-and-scale
-    title: "Phase 3: Reasoning Models & End-to-End Training"
-    goal: "Understand inference-time scaling, verifiable RL reasoning loops, and end-to-end chat LLM training pipelines."
+    title: "Phase 3: End-to-End Training, Post-Training & Reasoning"
+    goal: "Follow the full modern LLM lifecycle: end-to-end mini pretraining/chat pipelines, practical post-training & evaluation, and verifiable RL reasoning."
     modules:
-      - id: p3-m1-reasoning-models
-        title: "Reasoning LLMs & RLVR (Raschka Reasoning)"
-        status: locked
-        primary_source: "Sebastian Raschka - Build a Reasoning Model (From Scratch)"
-        lab_dir: "labs/03-reasoning-and-scale"
-        target_concepts: []
-        definition_of_done: "Implement verifier-backed evaluation, inference-time scaling heuristics, and a minimal RLVR training loop."
-      - id: p3-m2-nanochat
+      - id: p3-m1-nanochat-pipeline
         title: "End-to-End Mini Chat LLM Pipeline (nanochat)"
         status: locked
         primary_source: "Karpathy nanochat"
         lab_dir: "labs/03-reasoning-and-scale"
-        target_concepts: []
-        definition_of_done: "Trace and reproduce a scaled-down pretraining-to-SFT chat pipeline with throughput and VRAM accounting."
+        target_concepts:
+          - muon-optimizer
+          - wsd-lr-schedule
+          - sliding-window-kv-cache
+          - vram-and-throughput-accounting
+        definition_of_done: "Trace the full pretraining-to-SFT-to-eval pipeline (RoPE, Muon/AdamW, WSD schedule, throughput & VRAM accounting); reproduce a tiny-depth toy run locally on 8GB VRAM (or an optional short cloud spot run for a fuller mini-chat checkpoint)."
+      - id: p3-m2-posttraining-eval
+        title: "Post-Training, Alignment, Synthetic Data & Eval (smol-course)"
+        status: locked
+        primary_source: "Hugging Face smol-course (Core: SFT, Eval, DPO/ORPO, Synthetic Data; Optional: VLM)"
+        lab_dir: "labs/03-reasoning-and-scale"
+        target_concepts:
+          - sft-chat-templates
+          - lora-and-qlora
+          - dpo-and-orpo
+          - synthetic-data-curation
+          - llm-eval-and-contamination
+        definition_of_done: "Run SFT (LoRA/QLoRA), preference alignment (DPO/ORPO), a targeted synthetic-data curation run, and reproducible benchmark plus contamination/judge-bias checks on a <=0.6B open model within 8GB VRAM (VLM module optional)."
+      - id: p3-m3-reasoning-rlvr
+        title: "Reasoning LLMs, RLVR & Distillation (Raschka Reasoning)"
+        status: locked
+        primary_source: "Sebastian Raschka - Build a Reasoning Model (From Scratch) + sandboxed code/tool verifier extension"
+        lab_dir: "labs/03-reasoning-and-scale"
+        target_concepts:
+          - inference-time-scaling
+          - verifiable-rewards
+          - grpo
+          - reasoning-distillation
+          - code-execution-verifier
+        definition_of_done: "Implement KV-cached generation, inference-time scaling (Best-of-N, self-consistency, self-refinement), a from-scratch GRPO loop on 8GB VRAM (LoRA + grad checkpointing + ref offload) using both a math verifier and one sandboxed Python/tool execution verifier, plus a small reasoning distillation run."
 
   - id: phase-4-systems-and-research
-    title: "Phase 4: LLM Systems, Post-Training & Paper Reproduction"
-    goal: "Bridge into systems-level LLM engineering, modern post-training alignment, and independent paper reproduction."
+    title: "Phase 4: LLM Systems, Inference & Research"
+    goal: "Master LLM training systems, scaling laws & data pipelines, inference/serving efficiency, and independent paper reproduction."
     modules:
-      - id: p4-m1-cs336-systems
-        title: "LLM Systems & Scaling (Stanford CS336)"
+      - id: p4-m1-cs336-systems-kernels
+        title: "LLM Systems, Precision & Kernels (Stanford CS336 A2)"
         status: locked
-        primary_source: "Stanford CS336 (private external workspace per official policy)"
+        primary_source: "Stanford CS336 A2 Systems & Lectures (private external workspace per official policy; A1 optional review)"
         lab_dir: "labs/04-systems-and-research"
-        target_concepts: []
-        definition_of_done: "Complete selected CS336 modules in an external private workspace following official AI/publicity rules and synthesize public concept notes."
-      - id: p4-m2-smol-posttraining
-        title: "Post-Training, Alignment & Eval (smol-course)"
+        target_concepts:
+          - roofline-model
+          - mixed-precision-bf16-fp8
+          - flash-attention-and-triton
+          - activation-checkpointing
+          - ddp-and-fsdp
+        definition_of_done: "Complete CS336 A2 systems profiling, memory/FLOPs accounting, mixed-precision, and FlashAttention/Triton kernel exercises in an external private workspace (local 8GB single-GPU profiling plus optional short multi-GPU cloud spot run for DDP/FSDP; never claim single-GPU runs as multi-GPU) and synthesize public concept notes."
+      - id: p4-m2-cs336-scaling-data
+        title: "Scaling Laws, Data Curation & Mid-Training (Stanford CS336 A3-A4)"
         status: locked
-        primary_source: "Hugging Face smol-course"
+        primary_source: "Stanford CS336 A3 Scaling Laws & A4 Data (private external workspace per official policy; A5 optional)"
         lab_dir: "labs/04-systems-and-research"
-        target_concepts: []
-        definition_of_done: "Run SFT, preference optimization (DPO/ORPO), and reproducible evaluation on a small open model within local GPU limits."
-      - id: p4-m3-paper-reproduction
+        target_concepts:
+          - chinchilla-scaling-laws
+          - mup-hyperparameter-transfer
+          - web-data-filtering-dedup
+          - mid-training-annealing
+        definition_of_done: "Complete CS336 A3 empirical scaling-law fitting and A4 web-data filtering/MinHash-LSH deduplication pipelines in an external private workspace within local or optional cloud budgets, and publish self-authored wiki notes on scaling laws, muP, and mid-training data mixtures."
+      - id: p4-m3-inference-systems
+        title: "Inference & Serving Systems (KV Cache, Quantization, Speculative Decoding)"
+        status: locked
+        primary_source: "Stanford CS336 Inference Lectures + PagedAttention, Speculative Decoding & PTQ/AWQ papers"
+        lab_dir: "labs/04-systems-and-research"
+        target_concepts:
+          - prefill-vs-decode
+          - kv-cache-compression
+          - post-training-quantization
+          - speculative-decoding
+          - paged-attention-continuous-batching
+        definition_of_done: "Benchmark prefill vs decode roofline behavior on 8GB VRAM, implement a KV-cache/quantization (INT8/INT4) memory comparison and a minimal speculative decoding prototype, and document PagedAttention and continuous batching mechanics in wiki notes."
+      - id: p4-m4-paper-reproduction
         title: "Research Paper Reproduction & Ablation"
         status: locked
-        primary_source: "Selected arXiv LLM research paper"
+        primary_source: "Selected recent arXiv LLM research paper"
         lab_dir: "labs/04-systems-and-research"
-        target_concepts: []
-        definition_of_done: "Reproduce a core algorithmic claim from a target LLM paper with controlled ablations and a concise technical write-up."
+        target_concepts:
+          - ablation-study-design
+          - reproducible-ml-experimentation
+        definition_of_done: "Reproduce a core algorithmic or systems claim from a target LLM paper with controlled ablations (local 8GB scaled experiment plus optional short cloud spot confirmation run) and publish a concise technical write-up."

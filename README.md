@@ -42,10 +42,10 @@ AI 에이전트가 이전 맥락을 잊지 않고 내 수준에 맞춰 지식을
 
 | Phase | 핵심 범위 & 공식 원자료 | 실습 디렉터리 |
 |---|---|---|
-| **Phase 1. Neural Foundations** | Karpathy `micrograd`(스칼라 Autograd) → `makemore`(Bigram, MLP, BatchNorm, WaveNet) | [labs/01-foundations/](labs/01-foundations/README.md) |
-| **Phase 2. LLM from Scratch** | Karpathy `minbpe`(Byte-level BPE) → Raschka *LLMs from Scratch* Ch.2–7 (Attention, GPT, 사전학습·파인튜닝) | `labs/02-llm-from-scratch/` |
-| **Phase 3. Reasoning & Scale** | Raschka *Reasoning from Scratch* (RLVR, Inference-time Scaling) → Karpathy `nanochat` (End-to-End 미니 챗 LLM) | `labs/03-reasoning-and-scale/` |
-| **Phase 4. Systems & Research** | Stanford CS336 *(비공개 외부 공간)* → Hugging Face `smol-course` (SFT, DPO/ORPO, Eval) → arXiv 논문 재현 & Ablation | `labs/04-systems-and-research/` |
+| **Phase 1. Neural Foundations** | Karpathy `micrograd`(스칼라 Autograd) → `makemore`(Bigram, MLP, BatchNorm→LayerNorm/RMSNorm, WaveNet) | [labs/01-foundations/](labs/01-foundations/README.md) |
+| **Phase 2. Modern LLM from Scratch** | Karpathy `minbpe`(Byte-level BPE) → Raschka *LLMs from Scratch* Ch.2–7 & Bonus (GPT → Llama 3 / Qwen3 Dense & MoE, RMSNorm·RoPE·SwiGLU·GQA·MLA) | `labs/02-llm-from-scratch/` |
+| **Phase 3. Training, Post-Training & Reasoning** | Karpathy `nanochat`(Muon·WSD·End-to-End 미니 챗) → HF `smol-course`(SFT·DPO/ORPO·QLoRA·Synthetic·Eval, *VLM Optional*) → Raschka *Reasoning from Scratch*(Inference Scaling·GRPO·Distillation + Code Verifier) | `labs/03-reasoning-and-scale/` |
+| **Phase 4. Systems, Inference & Research** | Stanford CS336 A2(Systems/Triton) & A3–A4(Scaling Laws/Data) *(비공개 외부 공간, A1/A5 Optional)* → Inference Systems(Roofline·KV Cache·Quantization·Speculative Decoding) → arXiv 논문 재현 & Ablation | `labs/04-systems-and-research/` |
 
 ---
 

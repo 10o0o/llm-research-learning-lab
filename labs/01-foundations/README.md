@@ -9,8 +9,8 @@ Phase 1의 목표는 자동미분, 역전파, 문자 단위 신경망 언어 모
    - 목표: 스칼라 `Value` 계산 그래프와 topological reverse-mode autograd 구현 및 PyTorch 대비 그래디언트 검증.
    - 관련 개념 노트: [autograd.md](../../wiki/concepts/autograd.md), [backpropagation.md](../../wiki/concepts/backpropagation.md)
 2. **`p1-m2-makemore-mlp` (Karpathy `makemore`)**
-   - 목표: Bigram -> MLP -> BatchNorm -> WaveNet 구현, 수동 역전파(manual backprop) 검증, 활성화/그래디언트 분포 진단.
-   - 관련 개념 노트: [cross-entropy-loss.md](../../wiki/concepts/cross-entropy-loss.md), [backpropagation.md](../../wiki/concepts/backpropagation.md)
+   - 목표: Bigram -> MLP -> BatchNorm -> WaveNet 구현, 수동 역전파(manual backprop) 검증, 활성화/그래디언트 분포 진단, 그리고 자기회귀 LLM이 BatchNorm 대신 LayerNorm/RMSNorm을 쓰는 이유 정리.
+   - 관련 개념 노트: [cross-entropy-loss.md](../../wiki/concepts/cross-entropy-loss.md), [backpropagation.md](../../wiki/concepts/backpropagation.md) *(진입 시 `batchnorm-vs-layernorm` 추가)*
 
 ## Working Conventions
 

@@ -255,9 +255,9 @@ uv run learn validate
 | Phase | 모듈 | 핵심 공식 원자료 | 실습 경로 |
 |---|---|---|---|
 | **Phase 1: Neural Foundations** | `p1-m1-autograd` → `p1-m2-makemore-mlp` | [Karpathy Zero to Hero](https://karpathy.ai/zero-to-hero.html) (`micrograd`, `makemore`) | [labs/01-foundations/](../labs/01-foundations/README.md) |
-| **Phase 2: LLM from Scratch** | `p2-m1-tokenization` → `p2-m2-gpt-architecture` → `p2-m3-pretraining-finetuning` | [karpathy/minbpe](https://github.com/karpathy/minbpe), [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) (Ch.2–7) | `labs/02-llm-from-scratch/` |
-| **Phase 3: Reasoning & Scale** | `p3-m1-reasoning-models` → `p3-m2-nanochat` | [rasbt/reasoning-from-scratch](https://github.com/rasbt/reasoning-from-scratch), [karpathy/nanochat](https://github.com/karpathy/nanochat) | `labs/03-reasoning-and-scale/` |
-| **Phase 4: Systems & Research** | `p4-m1-cs336-systems` → `p4-m2-smol-posttraining` → `p4-m3-paper-reproduction` | [Stanford CS336](https://cs336.stanford.edu/) *(비공개 외부 공간)*, [huggingface/smol-course](https://github.com/huggingface/smol-course), 타깃 arXiv 논문 | `labs/04-systems-and-research/` |
+| **Phase 2: Modern LLM from Scratch** | `p2-m1-tokenization` → `p2-m2-gpt-architecture` → `p2-m3-pretraining-finetuning` → `p2-m4-modern-architectures` | [karpathy/minbpe](https://github.com/karpathy/minbpe), [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) (Ch.2–7 & Llama 3/Qwen3/MoE Bonus) | `labs/02-llm-from-scratch/` |
+| **Phase 3: Training, Post-Training & Reasoning** | `p3-m1-nanochat-pipeline` → `p3-m2-posttraining-eval` → `p3-m3-reasoning-rlvr` | [karpathy/nanochat](https://github.com/karpathy/nanochat), [huggingface/smol-course](https://github.com/huggingface/smol-course) *(VLM Optional)*, [rasbt/reasoning-from-scratch](https://github.com/rasbt/reasoning-from-scratch) (+ Code Verifier) | `labs/03-reasoning-and-scale/` |
+| **Phase 4: Systems, Inference & Research** | `p4-m1-cs336-systems-kernels` → `p4-m2-cs336-scaling-data` → `p4-m3-inference-systems` → `p4-m4-paper-reproduction` | [Stanford CS336](https://cs336.stanford.edu/) A2/A3–A4 *(비공개 외부 공간, A1/A5 Optional)*, CS336 Inference·PagedAttention/Speculative Decoding 논문, 타깃 arXiv 논문 | `labs/04-systems-and-research/` |
 
 ---
 
